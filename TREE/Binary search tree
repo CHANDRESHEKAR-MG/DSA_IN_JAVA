@@ -1,0 +1,164 @@
+Binary Search Tree (BST)
+A Binary Search Tree (BST) is a special type of Binary Tree in which nodes are arranged in a specific order to make searching, insertion and deletion faster.
+1. BST Property (Most Important)
+For every node:
+1. All values in the left subtree must be smaller than the root node.
+2. All values in the right subtree must be greater than the root node.
+3. Duplicate values are generally not allowed (depending on implementation).
+Example
+Suppose we insert: 50, 30, 70, 20, 40, 60, 80
+             50
+           /    \
+         30      70
+        /  \    /  \
+       20  40  60  80
+
+Explanation:
+- 50 is the root node.
+- 30 < 50, so 30 goes to the left.
+- 70 > 50, so 70 goes to the right.
+- 20 < 50 and 20 < 30, so it goes to the left of 30.
+- 40 < 50 but 40 > 30, so it goes to the right of 30.
+- 60 > 50 but 60 < 70, so it goes to the left of 70.
+- 80 > 50 and 80 > 70, so it goes to the right of 70.
+2. Operations in BST
+There are three major operations:
+A. Searching
+Suppose you want to search for 40.
+             50
+           /    \
+         30      70
+        /  \
+       20  40
+
+Steps:
+1. Start from root = 50.
+2. 40 < 50 → Go left.
+3. Current node = 30.
+4. 40 > 30 → Go right.
+5. Current node = 40.
+6. Element found!
+Remember:
+- Smaller → Left
+- Greater → Right
+B. Insertion
+Suppose you want to insert 35.
+             50
+           /    \
+         30      70
+        /  \
+       20  40
+
+Steps:
+1. 35 < 50 → Go left.
+2. 35 > 30 → Go right.
+3. 35 < 40 → Go left.
+4. Insert 35 as the left child of 40.
+Final BST:
+             50
+           /    \
+         30      70
+        /  \
+       20  40
+           /
+          35
+
+C. Deletion
+There are three cases in BST deletion.
+
+Case 1: Delete a Leaf Node
+
+Delete 20.
+
+Before:
+       30
+      /  \
+     20  40
+
+After:
+       30
+         \
+         40
+
+Simply remove the node.
+
+Case 2: Delete a Node Having One Child
+
+Before:
+       30
+      /
+     20
+       \
+        25
+
+Delete 20.
+
+After:
+       30
+      /
+     25
+
+Connect its child directly to its parent.
+
+Case 3: Delete a Node Having Two Children
+
+Before:
+          50
+        /    \
+      30      70
+     /  \    /  \
+    20  40  60  80
+
+Delete 50.
+
+We can replace it with its Inorder Successor (smallest value in the right subtree).
+- Right subtree = 70, 60, 80.
+- Smallest value = 60.
+- Replace 50 with 60.
+After:
+          60
+        /    \
+      30      70
+     /  \       \
+    20  40       80
+
+3. BST Traversals
+Traversal means visiting every node in a tree.
+
+Consider:
+          50
+        /    \
+      30      70
+     /  \    /  \
+    20  40  60  80
+
+Traversal	Order	Output
+Inorder	Left → Root → Right	20, 30, 40, 50, 60, 70, 80
+Preorder	Root → Left → Right	50, 30, 20, 40, 70, 60, 80
+Postorder	Left → Right → Root	20, 40, 30, 60, 80, 70, 50
+Important Interview Point:
+
+Inorder traversal of a BST always produces values in sorted ascending order (assuming distinct values).
+4. Time Complexity of BST
+Operation	Average Case	Worst Case
+Searching	O(log n)	O(n)
+Insertion	O(log n)	O(n)
+Deletion	O(log n)	O(n)
+Why does the worst case become O(n)?
+
+When we insert sorted values such as:
+
+10, 20, 30, 40, 50
+
+The BST becomes skewed.
+    10
+      \
+       20
+         \
+          30
+            \
+             40
+               \
+                50
+
+It behaves like a linked list.
