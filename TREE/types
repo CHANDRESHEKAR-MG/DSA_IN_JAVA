@@ -1,0 +1,126 @@
+1. Binary Tree
+A Binary Tree is a non-linear data structure in which each node can have a maximum of 2 children.
+
+The two children are:
+1. Left Child
+2. Right Child
+Example:
+        A
+       / \
+      B   C
+     / \
+    D   E
+
+Basic Terminologies
+Term	Meaning
+Root Node	The topmost node of a tree (A).
+Edge	Connection between two nodes.
+Parent Node	A node that has child nodes (A is parent of B and C).
+Child Node	A node connected below another node (B and C are children of A).
+Leaf Node	A node that does not have any children (C, D, E).
+Height of a Node	Number of edges in the longest path from that node to a leaf.
+Depth of a Node	Number of edges from the root node to that particular node.
+Subtree	A smaller tree formed from any node and its descendants.
+Example of Height and Depth:
+        A          Depth = 0
+       / \
+      B   C        Depth = 1
+     /
+    D              Depth = 2
+
+- Depth of D = 2
+- Height of A = 2
+- Height of B = 1
+- Height of D = 0
+2. Types of Binary Trees
+There are four important types you should understand.
+A. Strict Binary Tree (Proper Binary Tree)
+Definition: Every node must have either exactly 2 children or 0 children.
+
+In simple words:
+- A node cannot have only one child.
+- It must have either 2 children or no children.
+Example:
+        A
+       / \
+      B   C
+     / \
+    D   E
+
+Here:
+- A has 2 children.
+- B has 2 children.
+- C, D and E have 0 children.
+Therefore, it is a Strict Binary Tree.
+B. Perfect Binary Tree
+Definition: All internal nodes must have exactly 2 children, and all leaf nodes must be at the same level.
+
+Example:
+          A
+        /   \
+       B     C
+      / \   / \
+     D   E F   G
+
+Here:
+- Every parent has exactly 2 children.
+- All leaf nodes (D, E, F, G) are at the same level.
+Therefore, it is a Perfect Binary Tree.
+
+Important: All levels are completely filled.
+C. Complete Binary Tree
+Definition: All levels must be completely filled except possibly the last level. The last level must be filled from left to right without gaps.
+
+Example:
+          A
+        /   \
+       B     C
+      / \   /
+     D   E F
+
+Here:
+- First level is completely filled.
+- Second level is completely filled.
+- Last level is filled from left to right.
+Therefore, it is a Complete Binary Tree.
+
+Remember: The last level need not be completely filled.
+D. Balanced Binary Tree
+Definition: A binary tree is height-balanced if the height difference between the left and right subtrees of every node is at most 1.
+
+Example:
+          A
+        /   \
+       B     C
+      / \     \
+     D   E     F
+
+Here:
+- The height difference between the left and right subtrees of every node is at most 1.
+Therefore, it is a Balanced Binary Tree.
+3. Quick Comparison for Interviews
+Type	Main Condition
+Strict Binary Tree	Every node has either 0 or 2 children.
+Perfect Binary Tree	All internal nodes have 2 children, and all leaves are at the same level.
+Complete Binary Tree	All levels are full except possibly the last, which fills from left to right.
+Balanced Binary Tree	Left and right subtree heights differ by at most 1 at every node.
+Important Points to Remember
+1. Every Perfect Binary Tree is also a Complete Binary Tree.
+2. Every Perfect Binary Tree is also a Strict Binary Tree.
+3. Every Complete Binary Tree is not necessarily a Perfect Binary Tree.
+4. Every Strict Binary Tree is not necessarily a Perfect Binary Tree.
+Small Practice Question
+Identify the type of binary tree:
+        10
+       /  \
+      20   30
+     / \
+    40  50
+
+Is it:
+- Strict Binary Tree?
+- Perfect Binary Tree?
+- Complete Binary Tree?
+Answer: Strict Binary Tree and Complete Binary Tree.
+
+It is NOT a Perfect Binary Tree because all leaf nodes are not at the same level.
